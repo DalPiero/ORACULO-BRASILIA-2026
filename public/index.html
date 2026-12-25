@@ -973,7 +973,7 @@ body{background:linear-gradient(180deg,#e8eef4 0%,#f8f6f0 38%,#f2f7f4 100%);colo
  <span class="oraculo-eyebrow">Oráculo de Brasília · História eleitoral · Brasil 2026</span>
  <h1 id="oraculo-titulo">CONHEÇA A <em>HISTÓRIA DAS ELEIÇÕES DE 2026</em> NO BRASIL</h1>
  <p>Investigue a trajetória do processo eleitoral brasileiro em 2026: contexto histórico, calendário, instituições, propostas, decisões, informações verificadas e acontecimentos documentados. Uma leitura crítica, com fontes identificáveis e distinção entre fatos, interpretações e previsões.</p>
- <p><strong>O que nos espera depois da posse presidencial?</strong> Explore cenários para 2027, distinguindo fatos de hipóteses e projeções.</p><div style="margin:16px 0;text-align:left;padding:13px;border:1px solid #aab7ca;border-radius:10px;background:#fff;color:#142b40"><label for="oraculo-destino"><strong>Onde deseja abrir as perguntas?</strong></label><select id="oraculo-destino" style="display:block;width:100%;max-width:500px;font:inherit;padding:10px;margin:6px 0"><option value="chatgpt" selected>ChatGPT — pergunta pronta na sua conta</option><option value="estudio">Estúdio do Oráculo — pesquisa e relatório no site</option></select><small>O ChatGPT usa sua conta, não a assinatura do Oráculo. Confira a pergunta antes de enviar. Não inclua dados pessoais ou confidenciais na URL.</small></div><div class="oraculo-actions">
+ <p><strong>O que nos espera depois da posse presidencial?</strong> Explore cenários para 2027, distinguindo fatos de hipóteses e projeções.</p><div style="margin:16px 0;text-align:left;padding:13px;border:1px solid #aab7ca;border-radius:10px;background:#fff;color:#142b40"><label for="oraculo-destino"><strong>Onde deseja abrir as perguntas?</strong></label><select id="oraculo-destino" style="display:block;width:100%;max-width:500px;font:inherit;padding:10px;margin:6px 0"><option value="chatgpt" selected>ChatGPT — pergunta pronta na sua conta</option><option value="estudio">Estúdio do Oráculo — pesquisa e relatório no site</option></select><small>O ChatGPT usa sua conta, não a assinatura do Oráculo. A pergunta é copiada antes de abrir. Caso um rascunho anterior seja preservado, cole a pergunta (Ctrl+V) e confira antes de enviar. Não inclua dados pessoais ou confidenciais na URL.</small></div><div class="oraculo-actions">
   <a class="oraculo-action" href="/estudio.html?tema=posse-2027">ANALISAR O BRASIL APÓS A POSSE</a>
   <a class="oraculo-action" href="#historia-eleicoes-2026">Conhecer a história das eleições de 2026</a>
   <a class="oraculo-action secondary" href="#painel-perguntas">Explorar perguntas e análises</a>
@@ -1205,7 +1205,7 @@ body{background:linear-gradient(180deg,#e8eef4 0%,#f8f6f0 38%,#f2f7f4 100%);colo
 
       <div class="apoio-pergunta-livre">
         <span id="apoio-pergunta-livre">
-          No ChatGPT, revise a pergunta preenchida e pressione Enviar. No Estúdio, use Pesquisar agora, se necessário.
+          No ChatGPT, revise a pergunta preenchida. Se aparecer um rascunho anterior, cole o texto copiado (Ctrl+V). No Estúdio, use Pesquisar agora, se necessário.
         </span>
 
         <span
@@ -1536,7 +1536,7 @@ Identidade institucional para banners, caligramas e peças autorais: instrumento
           type="button"
           disabled
         >
-          Copiar e abrir no GPT
+          Copiar e abrir consulta
         </button>
 
         <span
@@ -2378,7 +2378,7 @@ Entregue um infográfico paisagem, claro, apartidário e verificável.`
         return;
       }
       const url = criarUrlGPT(pergunta);
-      if (url.length <= LIMITE_URL_PROMPT) { window.location.assign(url); return; }
+      if (url.length <= LIMITE_URL_PROMPT) { copiarTexto(pergunta).then(function (copiado) { if (!copiado) window.alert("O navegador não permitiu copiar. A pergunta será encaminhada na URL; se o ChatGPT conservar outro rascunho, volte e escolha Estúdio para copiar o texto."); window.location.assign(url); }); return; }
       copiarTexto(pergunta).then(function (copiado) {
         if (!copiado) { window.alert("Texto longo: selecione Estúdio para preservar a pergunta completa."); return; }
         window.alert("Pergunta completa copiada. Cole no ChatGPT e revise antes de enviar.");
